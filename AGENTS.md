@@ -4,13 +4,14 @@
 
 ## 一、规则入口与任务选择
 
-本文件放在 vault 根目录，负责全库共用规则与任务入口；这里的“全库共用”仅指当前知识库，不是用户级全局配置。`.agents/Solve_AGENTS.md` 负责通用解题讲解、原理联系与方法迁移，`.agents/Lib_AGENTS.md` 只负责公式库格式，`.agents/Proof_AGENTS.md` 负责证明整理与检查，`.agents/LogLib_AGENTS.md` 负责每日知识库日志，由本入口按任务明确读取。`模板/FormulaExample.md` 和 `模板/ProofExample.md` 分别展示公式条目和证明笔记的内容密度。暂不创建本项目的 `SKILL.md`，不增加多套 Agent 或自动化流程。
+本文件放在 vault 根目录，负责全库共用规则与任务入口；这里的“全库共用”仅指当前知识库，不是用户级全局配置。`.agents/Solve_AGENTS.md` 负责通用解题讲解、原理联系与方法迁移，`.agents/Lib_AGENTS.md` 只负责公式库格式，`.agents/Proof_AGENTS.md` 负责证明整理与检查，`.agents/Extract_AGENTS.md` 负责筛选与节选题目，`.agents/Maketex.md` 负责数学练习卷的 XeLaTeX 排版与交付，`.agents/LogLib_AGENTS.md` 负责每日知识库日志，由本入口按任务明确读取。`模板/FormulaExample.md` 和 `模板/ProofExample.md` 分别展示公式条目和证明笔记的内容密度。暂不创建本项目的 `SKILL.md`，不增加多套 Agent 或自动化流程。
 
 - 用户本次明确要求优先于本地默认约定；专业格式规则仅在对应任务内生效。
 - 每次读取主规则 `AGENTS.md` 或本任务相关的子规则文件时，先在用户可见的进度消息中按“读取 <实际文件名>”输出提示，例如“读取 AGENTS.md”“读取 Lib_AGENTS.md”。批量读取须逐一列明，重复读取仍须提示；只报告实际读取的文件，沿用现有文件名。
 - 整理公式、公式速查，或维护 `高数公式技巧/公式/`：读取 `.agents/Lib_AGENTS.md`；需要写入或调整笔记格式时再读 `模板/FormulaExample.md`，不套用教学笔记格式。
 - 整理概念、教材章节、学习笔记：使用本文件的“概念与题型笔记”规则。
-- 从材料中筛选、节选题目并制作练习 PDF：读取 `.agents/Extract_AGENTS.md`，由 AI 按指定范围选题，按示例版式输出到用户指定目录并使用规定文件名；默认只出题，不附答案，不套用解题讲解格式。
+- 从材料中筛选、节选题目：读取 `.agents/Extract_AGENTS.md`，按指定范围选题并核对原题。普通节选 PDF 的版式和交付沿用该规则。
+- 制作或修订数学练习卷、要求题后手写留白，或指定 XeLaTeX 编译、交付 `.tex` 源文件：读取 `.agents/Maketex.md`。涉及从材料选题时，同时读取 `.agents/Extract_AGENTS.md` 核对选题范围和原文。排版、编译和成品归档按 `Maketex.md` 执行。练习卷默认只收录题目，用户指定的交付方式优先。
 - 解答、讲解或整理具体题目、计算方法、技巧或错题：读取 `.agents/Solve_AGENTS.md`。聊天讲解与知识页使用原理解释、方法迁移规则；写入 `高数题解/` 时按本文件第五节实行知识与例题分离、一题一篇。仅节选题目时使用 `.agents/Extract_AGENTS.md`。
 - 解释、整理或检查公式证明、定理证明、具体证明题：读取 `.agents/Solve_AGENTS.md` 和 `.agents/Proof_AGENTS.md`；需要写入或调整证明笔记格式时再读 `模板/ProofExample.md`。仅提问时在聊天中回答；明确要求整理、保存或补充到知识库时才写入知识笔记。仅检查时不因此补写题解或迁移内容。
 - 简单修订、查错、排版：只处理指定内容，不自动补写整章或转换笔记类型。
@@ -24,7 +25,7 @@
 
 ## 二、当前目录与写入位置
 
-当前 vault：`Z:\UptoUndergraduate\高等数学同济7`。用户已经指定此目录时，不重复确认，也不重新初始化目录结构。本文件和 `.agents/` 下专项规则中的项目路径均相对于 vault 根目录，不相对于规则文件所在目录。
+当前 vault：`Z:\UptoUndergraduate\高等数学同济8`。用户已经指定此目录时，不重复确认，也不重新初始化目录结构。本文件和 `.agents/` 下专项规则中的项目路径均相对于 vault 根目录，不相对于规则文件所在目录。
 
 | 位置 | 用途 |
 |---|---|
@@ -33,6 +34,7 @@
 | `.agents/Lib_AGENTS.md` | 公式库专用规范，按需读取 |
 | `.agents/Proof_AGENTS.md` | 证明整理与检查专用规范，按需读取 |
 | `.agents/Extract_AGENTS.md` | 题目筛选、节选及练习 PDF 输出规范，按需读取 |
+| `.agents/Maketex.md` | 数学练习卷的 XeLaTeX 排版、编译检查及 PDF 与源文件归档规范 |
 | `.agents/LogLib_AGENTS.md` | 每日知识库日志的内容与写入规则，按需读取 |
 | `模板/FormulaExample.md` | 公式库排版示例，不是待补充的知识页面 |
 | `模板/ProofExample.md` | 证明笔记内容与排版示例，不是待补充的知识页面 |

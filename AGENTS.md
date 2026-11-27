@@ -10,8 +10,8 @@
 - 每次读取主规则 `AGENTS.md` 或本任务相关的子规则文件时，先在用户可见的进度消息中按“读取 <实际文件名>”输出提示，例如“读取 AGENTS.md”“读取 Lib_AGENTS.md”。批量读取须逐一列明，重复读取仍须提示；只报告实际读取的文件，沿用现有文件名。
 - 整理公式、公式速查，或维护 `高数公式技巧/公式/`：读取 `.agents/Lib_AGENTS.md`；需要写入或调整笔记格式时再读 `模板/FormulaExample.md`，不套用教学笔记格式。
 - 整理概念、教材章节、学习笔记：使用本文件的“概念与题型笔记”规则。
-- 从材料中筛选、节选题目：读取 `.agents/Extract_AGENTS.md`，按指定范围选题并核对原题。普通节选 PDF 的版式和交付沿用该规则。
-- 制作或修订数学练习卷、要求题后手写留白，或指定 XeLaTeX 编译、交付 `.tex` 源文件：读取 `.agents/Maketex_AGENTS.md`。涉及从材料选题时，同时读取 `.agents/Extract_AGENTS.md` 核对选题范围和原文。排版、编译和成品归档按 `Maketex_AGENTS.md` 执行。练习卷默认只收录题目，用户指定的交付方式优先。
+- 从材料中筛选、节选题目时读取 `.agents/Extract_AGENTS.md`，按指定范围选题并核对原题。整理成练习 PDF 时按下一条执行。
+- 制作或修订数学练习卷时读取 `.agents/Maketex_AGENTS.md`。从 PDF 或图片等材料整理成练习 PDF 时，同样按该规则用 XeLaTeX 排版、编译和归档，默认同时交付 PDF 和同名 `.tex` 源文件。涉及选题或转录时同时读取 `.agents/Extract_AGENTS.md`，核对范围和原题。练习卷默认只收录题目，用户当次指定的交付方式优先。
 - 解答、讲解或整理具体题目、计算方法、技巧或错题：读取 `.agents/Solve_AGENTS.md`。聊天讲解与知识页使用原理解释、方法迁移规则；写入 `高数题解/` 时按本文件第五节实行知识与例题分离、一题一篇。仅节选题目时使用 `.agents/Extract_AGENTS.md`。
 - 解释、整理或检查公式证明、定理证明、具体证明题：读取 `.agents/Solve_AGENTS.md` 和 `.agents/Proof_AGENTS.md`；需要写入或调整证明笔记格式时再读 `模板/ProofExample.md`。仅提问时在聊天中回答；明确要求整理、保存或补充到知识库时才写入知识笔记。仅检查时不因此补写题解或迁移内容。
 - 简单修订、查错、排版：只处理指定内容，不自动补写整章或转换笔记类型。
@@ -33,7 +33,7 @@
 | `.agents/Solve_AGENTS.md` | 解题讲解、原理联系与方法迁移规范，按需读取 |
 | `.agents/Lib_AGENTS.md` | 公式库专用规范，按需读取 |
 | `.agents/Proof_AGENTS.md` | 证明整理与检查专用规范，按需读取 |
-| `.agents/Extract_AGENTS.md` | 题目筛选、节选及练习 PDF 输出规范，按需读取 |
+| `.agents/Extract_AGENTS.md` | 题目筛选、节选及原文核对规范，按需读取 |
 | `.agents/Maketex_AGENTS.md` | 数学练习卷的 XeLaTeX 排版、编译检查及 PDF 与源文件归档规范 |
 | `.agents/LogLib_AGENTS.md` | 每日知识库日志的内容与写入规则，按需读取 |
 | `模板/FormulaExample.md` | 公式库排版示例，不是待补充的知识页面 |

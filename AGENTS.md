@@ -4,7 +4,11 @@
 
 ## 一、规则入口与任务选择
 
-本文件放在 vault 根目录，负责全库共用规则与任务入口；这里的“全库共用”仅指当前知识库，不是用户级全局配置。`.agents/Solve_AGENTS.md` 负责通用解题讲解、原理联系与方法迁移，`.agents/Lib_AGENTS.md` 只负责公式库格式，`.agents/Proof_AGENTS.md` 负责证明整理与检查，`.agents/Extract_AGENTS.md` 负责筛选与节选题目，`.agents/Maketex_AGENTS.md` 负责数学练习卷的 XeLaTeX 排版与交付，`.agents/LogLib_AGENTS.md` 负责每日知识库日志，由本入口按任务明确读取。`模板/FormulaExample.md` 和 `模板/ProofExample.md` 分别展示公式条目和证明笔记的内容密度。暂不创建本项目的 `SKILL.md`，不增加多套 Agent 或自动化流程。
+本文件放在 vault 根目录，负责全库共用规则与任务入口；这里的“全库共用”仅指当前知识库，不是用户级全局配置。
+`.agents/Solve_AGENTS.md` 负责通用解题讲解、原理联系与方法迁移，`.agents/Lib_AGENTS.md` 只负责公式库格式，
+`.agents/Proof_AGENTS.md` 负责证明整理与检查，
+`.agents/Extract_AGENTS.md` 负责筛选与节选题目，
+`.agents/Maketex_AGENTS.md` 负责数学练习卷的 XeLaTeX 排版与交付，`.agents/LogLib_AGENTS.md` 负责每日知识库日志，由本入口按任务明确读取。`模板/FormulaExample.md` 和 `模板/ProofExample.md` 分别展示公式条目和证明笔记的内容密度。暂不创建本项目的 `SKILL.md`，不增加多套 Agent 或自动化流程。
 
 - 用户本次明确要求优先于本地默认约定；专业格式规则仅在对应任务内生效。
 - 每次读取主规则 `AGENTS.md` 或本任务相关的子规则文件时，先在用户可见的进度消息中按“读取 <实际文件名>”输出提示，例如“读取 AGENTS.md”“读取 Lib_AGENTS.md”。批量读取须逐一列明，重复读取仍须提示；只报告实际读取的文件，沿用现有文件名。

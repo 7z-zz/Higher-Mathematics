@@ -1,0 +1,137 @@
+\documentclass[border=12pt]{standalone}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.pathreplacing}
+
+% 同层间距和逐层缩进由这两个长度统一控制。
+\newlength{\TreeSiblingGap}
+\newlength{\TreeIndent}
+\setlength{\TreeSiblingGap}{13pt}
+\setlength{\TreeIndent}{114pt}
+
+\newlength{\TreeBraceGap}
+\newlength{\TreeBraceExtent}
+\newlength{\TreeBracePadding}
+\setlength{\TreeBraceGap}{5pt}
+\setlength{\TreeBraceExtent}{9pt}
+\setlength{\TreeBracePadding}{1.5pt}
+
+\tikzset{
+  tree box/.style={inner sep=0pt,outer sep=0pt},
+  tree brace/.style={
+    draw=black,line width=.68pt,line cap=round,decorate,
+    decoration={brace,amplitude=\TreeBraceExtent},
+  },
+}
+
+\newsavebox{\TreeUpperBox}
+\newsavebox{\TreeLowerBox}
+
+% 叶节点可单独设宽。带子节点的文字使用固定列宽，给大括号留出空隙。
+\newcommand{\TreeLeaf}[2][146pt]{%
+  \parbox{#1}{\raggedright #2\par}%
+}
+
+% \TreeFork{父节点文字}{上方子树}{下方子树}
+% 先排出两个子树，再用上方子树的上缘和下方子树的下缘确定大括号的范围。
+\newcommand{\TreeFork}[3]{%
+  \begingroup
+  \sbox{\TreeUpperBox}{#2}%
+  \sbox{\TreeLowerBox}{#3}%
+  \begin{tikzpicture}
+    \node[tree box,anchor=north west] (upper) at (0,0)
+      {\usebox{\TreeUpperBox}};
+    \node[tree box,anchor=north west] (lower)
+      at ([yshift=-\TreeSiblingGap]upper.south west)
+      {\usebox{\TreeLowerBox}};
+    \coordinate (brace-top)
+      at ([xshift=-\TreeBraceGap,yshift=\TreeBracePadding]upper.north west);
+    \coordinate (brace-bottom)
+      at ([xshift=-\TreeBraceGap,yshift=-\TreeBracePadding]lower.south west);
+    \coordinate (brace-middle) at ($(brace-bottom)!0.5!(brace-top)$);
+    \draw[tree brace] (brace-bottom) -- (brace-top);
+    \node[tree box,anchor=west]
+      at ([xshift=-\TreeIndent]upper.west |- brace-middle)
+      {\TreeLeaf[\dimexpr\TreeIndent-18pt\relax]{#1}};
+  \end{tikzpicture}%
+  \endgroup
+}
+
+\newcommand{\Branch}[2]{\textbf{#1}\enspace #2}
+\newcommand{\Decision}[2]{\textbf{#1}\par\smallskip #2}
+
+\newcommand{\IndefiniteTree}{%
+  \TreeFork{%
+    \Decision{无\enspace 不定积分}{是否出现\par $f'(g(x))\cdot g'(x)$？}%
+  }{%
+    \TreeLeaf{\Branch{是}{凑微分 / 第一类换元}}%
+  }{%
+    \TreeFork{\Branch{否}{是否为乘积，且\par 一项易求导、\par 另一项易积分？}}{%
+      \TreeLeaf{\Branch{是}{分部积分}}%
+    }{%
+      \TreeFork{\Branch{否}{是否为有理函数 $P(x)/Q(x)$？}}{%
+        \TreeLeaf{\Branch{是}{先长除（若为假分式），\par 再作部分分式分解}}%
+      }{%
+        \TreeFork{\Branch{否}{是否有根式或\par 特殊幂次结构？}}{%
+          \TreeLeaf{\Branch{是}{第二类换元}}%
+        }{%
+          \TreeFork{\Branch{否}{是否为 $R(\sin x,\cos x)$？}}{%
+            \TreeLeaf[136pt]{\Branch{是}{三角恒等变形，\par 必要时 $t=\tan(x/2)$}}%
+          }{%
+            \TreeLeaf[136pt]{\Branch{否}{拆项 / 配方 / 凑导数\par 或作其他恒等变形}}%
+          }%
+        }%
+      }%
+    }%
+  }%
+}
+
+\newcommand{\DefiniteCalculation}{牛顿—莱布尼茨 / 定积分换元 / 分部积分}
+\newcommand{\DefiniteEstimate}{直接求值或比较估计}
+
+\newcommand{\DefiniteTree}{%
+  \TreeFork{%
+    \Decision{有\enspace 定积分}{奇偶、对称、周期、\par 区间可加，能否\par 先简化？}%
+  }{%
+    \TreeFork{%
+      \Branch{能}{先用定积分性质\par 化简}\par\smallskip
+      化简后是否仍需\par 原函数？%
+    }{%
+      \TreeLeaf[278pt]{\Branch{需要}{\DefiniteCalculation}}%
+    }{%
+      \TreeLeaf[278pt]{\Branch{不需要}{\DefiniteEstimate}}%
+    }%
+  }{%
+    \TreeFork{\Branch{不能}{选择解析计算\par 还是估计？}}{%
+      \TreeLeaf[278pt]{\Branch{解析计算}{\DefiniteCalculation}}%
+    }{%
+      \TreeLeaf[278pt]{\Branch{估计}{\DefiniteEstimate}}%
+    }%
+  }%
+}
+
+\newcommand{\FinalChecks}{%
+  \TreeFork{\textbf{最终检查}}{%
+    \TreeLeaf[410pt]{%
+      \Branch{不定积分的六种方法}{有换元时先回代。各方法均对结果求导核对。}%
+    }%
+  }{%
+    \TreeLeaf[410pt]{%
+      \Branch{定积分的解析计算、直接求值和估计}{检查端点、定义域、连续性与符号。}%
+    }%
+  }%
+}
+
+\begin{document}
+\sffamily\fontsize{11}{16}\selectfont
+\vbox{%
+  \hbox{%
+    \TreeFork{%
+      \Decision{读题}{先看积分符号\par 和区间\par\smallskip 是否有上下限？}%
+    }{\IndefiniteTree}{\DefiniteTree}%
+  }%
+  \vskip 18pt
+  \hbox{\FinalChecks}%
+}
+\end{document}

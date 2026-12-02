@@ -1,0 +1,163 @@
+\documentclass[border=12pt]{standalone}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.pathreplacing}
+
+% 使用同一组参数调整层间缩进和同层垂直间距。
+\newlength{\TreeIndent}
+\newlength{\TreeSiblingGap}
+\newlength{\TreeBraceGap}
+\newlength{\TreeBraceExtent}
+\newlength{\TreeBracePadding}
+\setlength{\TreeIndent}{120pt}
+\setlength{\TreeSiblingGap}{9pt}
+\setlength{\TreeBraceGap}{5pt}
+\setlength{\TreeBraceExtent}{9pt}
+\setlength{\TreeBracePadding}{1.5pt}
+
+\tikzset{
+  tree box/.style={inner sep=0pt,outer sep=0pt},
+  tree brace/.style={
+    draw=black,line width=.68pt,line cap=round,decorate,
+    decoration={brace,amplitude=\TreeBraceExtent},
+  },
+}
+
+\newsavebox{\TreeChildrenBox}
+\newcommand{\TreeLeaf}[2][410pt]{\parbox{#1}{\raggedright #2\par}}
+\newcommand{\TreeFirst}[1]{\hbox{#1}}
+\newcommand{\TreeNext}[1]{\vskip\TreeSiblingGap\hbox{#1}}
+
+% \TreeGroup{父节点文字}{\TreeFirst{首个子树}\TreeNext{后续子树}...}
+% 先排子树，再从整个子树组的实测上下边缘定位大括号。
+\newcommand{\TreeGroup}[2]{%
+  \begingroup
+  \sbox{\TreeChildrenBox}{\vbox{\offinterlineskip #2}}%
+  \begin{tikzpicture}
+    \node[tree box,anchor=north west] (children) at (0,0)
+      {\usebox{\TreeChildrenBox}};
+    \coordinate (brace-top)
+      at ([xshift=-\TreeBraceGap,yshift=\TreeBracePadding]children.north west);
+    \coordinate (brace-bottom)
+      at ([xshift=-\TreeBraceGap,yshift=-\TreeBracePadding]children.south west);
+    \coordinate (brace-middle) at ($(brace-bottom)!0.5!(brace-top)$);
+    \draw[tree brace] (brace-bottom) -- (brace-top);
+    \node[tree box,anchor=west]
+      at ([xshift=-\TreeIndent]children.west |- brace-middle)
+      {\TreeLeaf[\dimexpr\TreeIndent-18pt\relax]{#1}};
+  \end{tikzpicture}%
+  \endgroup
+}
+
+\newcommand{\Branch}[2]{\textbf{\boldmath #1}\enspace #2}
+\newcommand{\Decision}[2]{\textbf{#1}\par\smallskip #2}
+
+\newcommand{\DirectLimits}{%
+  \TreeGroup{\Decision{能}{直接判断}}{%
+    \TreeFirst{\TreeLeaf[485pt]{%
+      \Branch{连续与复合}{连续点直接代入。内函数趋于有限值且外函数在该值连续时，可直接求复合极限。}%
+    }}%
+    \TreeNext{\TreeLeaf[485pt]{%
+      \Branch{有限极限的四则}{各部分的有限极限已知时用四则运算。作商时分母极限须非零。}%
+    }}%
+    \TreeNext{\TreeLeaf[485pt]{%
+      \Branch{分子趋于非零常数，分母趋零}{若商在所考察的一侧最终同号，按符号判断趋于 $+\infty$ 或 $-\infty$。}%
+    }}%
+    \TreeNext{\TreeLeaf[485pt]{%
+      \Branch{有界因子乘无穷小}{乘积极限为 $0$。分子有界且分母绝对值趋于无穷时，把商写成分子乘分母的倒数。}%
+    }}%
+  }%
+}
+
+\newcommand{\IndeterminateForms}{%
+  \TreeGroup{\Decision{是}{先按未定式变形}}{%
+    \TreeFirst{\TreeLeaf{%
+      \Branch{$0/0$}{找零因子，约分、通分或有理化。\par 遇到 $u\to0$ 的标准结构，凑重要极限或在乘除中作等价替换。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{$\infty/\infty$}{提取主导项，比较幂次、系数或增长速度。遇相消先化简。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{$0\cdot\infty$}{对最终非零的一个因子取倒数，把乘积改写成商。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{$\infty-\infty$}{同向无穷相减时，通分、乘共轭式或提因子，保留相消后的项。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{$1^\infty$、$0^0$、$\infty^0$}{底数 $u>0$ 时，先求 $v\ln u\to L$，再还原为 $e^L$。\par $L=+\infty$ 时原式趋于 $+\infty$，$L=-\infty$ 时趋于 $0$。 $1^\infty$ 型也可凑第二重要极限。}%
+    }}%
+  }%
+}
+
+\newcommand{\OtherStructures}{%
+  \TreeGroup{\Decision{否}{按结构找依据}}{%
+    \TreeFirst{\TreeLeaf{%
+      \Branch{振荡或求和}{能找到趋于同一有限值的上下界时，使用夹逼定理。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{有限幂和开根}{固定项数、固定非负底数的 $n$ 次幂和开 $n$ 次方根，用最大底数夹逼。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{递推数列}{先证单调有界。若递推函数在极限处连续，再取极限并筛根。}%
+    }}%
+    \TreeNext{\TreeLeaf{%
+      \Branch{怀疑不存在}{若两列沿指定方向趋近时的函数值或两个子列趋于不同极限，
+      则原极限不存在。}%
+    }}%
+  }%
+}
+
+\newcommand{\RecheckForm}{%
+  \TreeGroup{\Decision{未定式变形后}{重新判型}}{%
+    \TreeFirst{\TreeLeaf[650pt]{%
+      \Branch{重看当前形式}{已能确定就直接求值。仍是未定式，就按当前类型选择方法。}%
+    }}%
+    \TreeNext{\TreeLeaf[650pt]{%
+      \Branch{主项相消}{先把整个差式化简，必要时作泰勒展开，保留相消后首个非零项，并检查余项阶数。}%
+    }}%
+    \TreeNext{\TreeLeaf[650pt]{%
+      \Branch{仍为函数商}{若 $f/g$ 仍是 $0/0$ 或 $\infty/\infty$ 型，且求导后更简，先检查 $f,g$ 在相应去心区间内可导，且 $g,g'\ne0$。\par 导数之比有极限（有限值或 $\pm\infty$）时可用洛必达法则。重复使用时每轮检查条件。}%
+    }}%
+  }%
+}
+
+\newcommand{\FinalChecks}{%
+  \TreeGroup{\textbf{最终检查}}{%
+    \TreeFirst{\TreeLeaf[650pt]{%
+      \Branch{原式与变形}{核对分母非零、偶次根号内非负、对数真数为正。根式提因子时留意 $\sqrt{x^2}=|x|$。}%
+    }}%
+    \TreeNext{\TreeLeaf[650pt]{%
+      \Branch{方向与结论}{双侧题分别核对左右，结果一致才合并。写明有限极限、趋于 $+\infty$ 或 $-\infty$，或极限不存在。}%
+    }}%
+  }%
+}
+
+\begin{document}
+\sffamily\fontsize{11}{15.5}\selectfont
+\vbox{%
+  \hbox{%
+    \TreeGroup{%
+      \Decision{极限题}{%
+        先定趋近方式\par
+        $x\to a$ 或 $x\to a^\pm$\par
+        $x\to\pm\infty$ 或 $n\to\infty$\par
+        核对原式定义域\par\smallskip
+        能直接确定吗？%
+      }%
+    }{%
+      \TreeFirst{\DirectLimits}%
+      \TreeNext{%
+        \TreeGroup{\Decision{不能}{是未定式吗？}}{%
+          \TreeFirst{\IndeterminateForms}%
+          \TreeNext{\OtherStructures}%
+        }%
+      }%
+    }%
+  }%
+  \vskip 16pt
+  \hbox{\RecheckForm}%
+  \vskip 16pt
+  \hbox{\FinalChecks}%
+}
+\end{document}

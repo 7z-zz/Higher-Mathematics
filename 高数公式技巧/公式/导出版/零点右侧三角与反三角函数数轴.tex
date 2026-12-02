@@ -1,0 +1,26 @@
+\documentclass[border=10pt]{standalone}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{axisgreen}{HTML}{138642}
+
+\begin{document}
+\begin{tikzpicture}
+  \draw[-{Stealth[length=4mm,width=3mm]},line width=1.05pt]
+    (0,0) -- (12.8,0);
+
+  \foreach \point/\pointlabel in {
+    1/{\arctan x},
+    3.6/{\sin x},
+    6.2/{x},
+    8.8/{\arcsin x},
+    11.4/{\tan x}
+  } {
+    \fill[axisgreen] (\point,0) circle[radius=2.9pt];
+    \node[above=8pt] at (\point,0) {\Large $\pointlabel$};
+  }
+
+  \node[below=14pt] at (6.4,0) {$x$ 为充分接近 $0$ 的正数（示意图）};
+\end{tikzpicture}
+\end{document}

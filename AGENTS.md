@@ -5,6 +5,7 @@
 ## 一、规则入口与任务选择
 
 本文件放在 vault 根目录，负责全库共用规则与任务入口；这里的“全库共用”仅指当前知识库，不是用户级全局配置。
+`.agents/Study_AGENTS.md` 负责每日学习任务与挑战设计，
 `.agents/Solve_AGENTS.md` 负责通用解题讲解、原理联系与方法迁移，`.agents/Lib_AGENTS.md` 只负责公式库格式，
 `.agents/Proof_AGENTS.md` 负责证明整理与检查，
 `.agents/Extract_AGENTS.md` 负责筛选与节选题目，
@@ -14,6 +15,7 @@
 - 每次读取主规则 `AGENTS.md` 或本任务相关的子规则文件时，先在用户可见的进度消息中按“读取 <实际文件名>”输出提示，例如“读取 AGENTS.md”“读取 Lib_AGENTS.md”。批量读取须逐一列明，重复读取仍须提示；只报告实际读取的文件，沿用现有文件名。
 - 整理公式、公式速查，或维护 `高数公式技巧/公式/`：读取 `.agents/Lib_AGENTS.md`；需要写入或调整笔记格式时再读 `模板/FormulaExample.md`，不套用教学笔记格式。
 - 整理概念、教材章节、学习笔记：使用本文件的“概念与题型笔记”规则。
+- 设计每日学习任务、把课件或练习计划改成学习挑战、生成学习用滴答清单时，读取 `.agents/Study_AGENTS.md`。仅要求讲解、整理笔记或制作练习卷时不附加挑战。
 - 从材料中筛选、节选题目时读取 `.agents/Extract_AGENTS.md`，按指定范围选题并核对原题。整理成练习 PDF 时按下一条执行。
 - 制作或修订数学练习卷时读取 `.agents/Maketex_AGENTS.md`。从 PDF 或图片等材料整理成练习 PDF 时，同样按该规则用 XeLaTeX 排版、编译和归档，默认同时交付 PDF 和同名 `.tex` 源文件。涉及选题或转录时同时读取 `.agents/Extract_AGENTS.md`，核对范围和原题。练习卷默认只收录题目，用户当次指定的交付方式优先。
 - 解答、讲解或整理具体题目、计算方法、技巧或错题：读取 `.agents/Solve_AGENTS.md`。聊天讲解与知识页使用原理解释、方法迁移规则；写入 `高数题解/` 时按本文件第五节实行知识与例题分离、一题一篇。仅节选题目时使用 `.agents/Extract_AGENTS.md`。
@@ -34,6 +36,7 @@
 | 位置 | 用途 |
 |---|---|
 | `AGENTS.md` | 共用规则与任务入口 |
+| `.agents/Study_AGENTS.md` | 学习挑战、通关条件与滴答清单输出规范，按需读取 |
 | `.agents/Solve_AGENTS.md` | 解题讲解、原理联系与方法迁移规范，按需读取 |
 | `.agents/Lib_AGENTS.md` | 公式库专用规范，按需读取 |
 | `.agents/Proof_AGENTS.md` | 证明整理与检查专用规范，按需读取 |

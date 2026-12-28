@@ -1,0 +1,90 @@
+% Compile with: xelatex -no-pdf 三角换元的直角三角形.tex
+% Convert with: dvisvgm --no-fonts 三角换元的直角三角形.xdv
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xeCJK}
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{tikz}
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+
+\definecolor{ink}{HTML}{18283A}
+\definecolor{muted}{HTML}{41566A}
+\definecolor{accent}{HTML}{08675E}
+\definecolor{line}{HTML}{BDCDD4}
+\definecolor{card}{HTML}{F7FAFB}
+\definecolor{tint}{HTML}{E5F3F0}
+
+% Arguments: horizontal offset, heading, adjacent/opposite/hypotenuse labels,
+% trigonometric ratio, substitution, domain, simplified radical.
+\newcommand{\trianglepanel}[9]{%
+  \begin{scope}[xshift=#1cm]
+    \filldraw[fill=card,draw=line,line width=.6pt,rounded corners=5pt]
+      (0,0) rectangle (5.45,6.13);
+    \node[heading] at (2.725,5.66) {#2};
+
+    \begin{scope}[shift={(-.22,.30)}]
+      \coordinate (O) at (1.04,2.94);
+      \coordinate (B) at (3.59,2.94);
+      \coordinate (C) at (3.59,4.82);
+      \path[fill=tint] (O) -- (B) -- (C) -- cycle;
+      \draw[ink,line width=1.1pt,line join=round] (O) -- (B) -- (C) -- cycle;
+      \draw[ink,line width=.7pt] (3.40,2.94) -- (3.40,3.13) -- (3.59,3.13);
+      \draw[accent,line width=.85pt] (1.80,2.94)
+        arc[start angle=0,end angle=36.397,radius=.76cm];
+      \node[side,text=accent] at (2.04,3.25) {$\theta$};
+  
+      \node[side,anchor=north] at (2.315,2.78) {#3};
+      \node[side,anchor=west] at (3.75,3.88) {#4};
+      \node[side,anchor=south east] at (2.43,4.05) {#5};
+    \end{scope}
+
+    \node[ratio] at (2.725,2.11) {#6};
+    \draw[line,line width=.55pt] (.36,1.58) -- (5.09,1.58);
+    \node[main] at (2.725,1.22) {#7};
+    \node[smallnote] at (2.725,.83) {#8};
+    \node[result] at (2.725,.34) {#9};
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\normalsize,text=ink,
+    heading/.style={font=\large\bfseries,text=accent},
+    side/.style={font=\large,inner sep=1pt},
+    ratio/.style={font=\large},
+    main/.style={font=\large},
+    smallnote/.style={font=\small,text=muted},
+    result/.style={font=\normalsize,text=accent}
+  ]
+  \path[use as bounding box] (-.32,-.79) rectangle (17.37,7.53);
+  \fill[white] (-.32,-.79) rectangle (17.37,7.53);
+  \node[anchor=west,font=\LARGE\bfseries] at (0,7.01)
+    {三角换元的三个直角三角形};
+  \node[anchor=west,text=muted] at (0,6.51)
+    {$a>0$，角度用弧度。$\theta$ 是图中锐角，边长用 $\lvert x\rvert$ 表示变量的大小。};
+
+  \trianglepanel{0}{正弦换元}
+    {$\sqrt{a^2-x^2}$}{$\lvert x\rvert$}{$a$}
+    {$\sin\theta=\dfrac{\lvert x\rvert}{a}$}
+    {$x=a\sin t$}
+    {$-\pi/2<t<\pi/2,\quad \theta=\lvert t\rvert$}
+    {$\sqrt{a^2-x^2}=a\cos t$}
+
+  \trianglepanel{5.80}{正切换元}
+    {$a$}{$\lvert x\rvert$}{$\sqrt{a^2+x^2}$}
+    {$\tan\theta=\dfrac{\lvert x\rvert}{a}$}
+    {$x=a\tan t$}
+    {$-\pi/2<t<\pi/2,\quad \theta=\lvert t\rvert$}
+    {$\sqrt{a^2+x^2}=a\sec t$}
+
+  \trianglepanel{11.60}{正割换元}
+    {$a$}{$\sqrt{x^2-a^2}$}{$\lvert x\rvert$}
+    {$\sec\theta=\dfrac{\lvert x\rvert}{a}$}
+    {$x=\pm a\sec t$}
+    {$0<t<\pi/2,\quad \theta=t$}
+    {$\sqrt{x^2-a^2}=a\tan t$}
+
+  \node[anchor=west,smallnote] at (0,-.43)
+    {正弦、正切图在 $x=0$ 时退化。正割换元在 $x>a$ 取正号，在 $x<-a$ 取负号。};
+\end{tikzpicture}
+\end{document}

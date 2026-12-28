@@ -1,0 +1,36 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{axis}{HTML}{667E96}
+\definecolor{a}{HTML}{007B80}
+\definecolor{b}{HTML}{C54D21}
+\definecolor{c}{HTML}{335BBC}
+\definecolor{r}{HTML}{713699}
+\tikzset{v/.style={line width=1.7pt,-{Stealth[length=7pt]}},every node/.style={inner sep=2pt}}
+\newcommand{\axes}{
+\draw[axis,-Stealth] (0,0,0)--(2,0,0) node[left]{$x$};
+\draw[axis,-Stealth] (0,0,0)--(0,2.45,0) node[right]{$y$};
+\draw[axis,-Stealth] (0,0,0)--(0,0,1.8) node[above]{$z$};
+\node[above left] at (0,0,0) {$O$};}
+\begin{document}
+\begin{tikzpicture}
+\fill[blue!2] (0,0) rectangle (16,6.5);
+\draw[axis!30] (8,.45)--(8,6.05);
+\begin{scope}[shift={(3,2.25)},x={(-1.08cm,-.76cm)},y={(1.7cm,0cm)},z={(0cm,1.85cm)}]
+\axes
+\draw[v,a] (0,0,0)--(1,0,0) node[above left]{$\vec i$};
+\draw[v,b] (0,0,0)--(0,1,0) node[below]{$\vec j$};
+\draw[v,c] (0,0,0)--(0,0,1) node[right]{$\vec k$};
+\end{scope}
+\begin{scope}[shift={(11,2.25)},x={(-1.08cm,-.76cm)},y={(1.7cm,0cm)},z={(0cm,1.85cm)}]
+\axes
+\coordinate (P) at (1.45,0,0);
+\coordinate (H) at (1.45,2.15,0);
+\coordinate (M) at (1.45,2.15,1.62);
+\draw[axis,dashed] (0,0,0)--(H)--(0,2.15,0) (0,0,1.62)--(0,2.15,1.62)--(M)--(1.45,0,1.62)--(P) (0,2.15,0)--(0,2.15,1.62);
+\draw[v,a] (0,0,0)--node[above left]{$x\vec i$}(P) node[below]{$P$};
+\draw[v,b] (P)--node[below]{$y\vec j$}(H) node[right]{$H$};
+\draw[v,c] (H)--node[right]{$z\vec k$}(M) node[right=3pt,black,fill=blue!2]{$M(x,y,z)$};
+\draw[v,r] (0,0,0)--node[above left]{$\vec r$}(M);
+\end{scope}
+\end{tikzpicture}
+\end{document}

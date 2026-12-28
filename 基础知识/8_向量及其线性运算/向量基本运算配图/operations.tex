@@ -1,0 +1,53 @@
+\documentclass[multi=tikzpicture,border=0pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{203853}
+\definecolor{sea}{HTML}{007B80}
+\definecolor{sun}{HTML}{C54D21}
+\definecolor{vio}{HTML}{6244B0}
+\definecolor{axis}{HTML}{71869C}
+\definecolor{paper}{HTML}{F7FAFD}
+\tikzset{v/.style={line width=1.6pt,-{Stealth[length=8pt,width=6pt]}},ax/.style={axis,-Stealth},every node/.style={inner sep=2pt}}
+\newcommand{\framepair}[2]{\begin{tikzpicture}[ink]
+\fill[paper] (0,0) rectangle (16,6.7);
+\draw[axis!35] (8,.35)--(8,6.35);
+\begin{scope}[shift={(1.65,1.1)}]#1\end{scope}
+\begin{scope}[shift={(9.65,1.1)}]#2\end{scope}
+\end{tikzpicture}}
+\newcommand{\gridxy}[4]{
+\draw[axis!20] (#1,#2) grid (#3,#4);
+\draw[ax] (#1-.45,0)--(#3+.65,0) node[right]{$x$};
+\draw[ax] (0,#2-.45)--(0,#4+.65) node[above]{$y$};
+\foreach \i in {#1,...,#3}{\ifnum\i=0\else\node[below,axis] at (\i,0){$\scriptstyle\i$};\fi}
+\foreach \i in {#2,...,#4}{\ifnum\i=0\else\node[left,axis] at (0,\i){$\scriptstyle\i$};\fi}
+\node[\originpos] at (0,0){$O$};}
+\newcommand{\arrowv}[5]{\draw[v,#1] #2--node[midway,#3,fill=paper,inner sep=1pt]{$#4$}#5;}
+\newcommand{\base}{\arrowv{sea}{(0,0)}{below=2pt}{\vec a}{(3,1)}
+\node[right] at (3,1){$A$};}
+\newcommand{\both}{\base\arrowv{sun}{(0,0)}{left=3pt}{\vec b}{(1,3)}
+\node[above] at (1,3){$B$};}
+\newcommand{\sumv}{\arrowv{vio}{(0,0)}{sloped,above=2pt}{\vec a+\vec b}{(4,4)}
+\node[right] at (4,4){$C$};}
+\def\originpos{below left}
+\begin{document}
+% Addition
+\framepair{\gridxy0044\base
+\arrowv{sun}{(3,1)}{right=3pt}{\vec b}{(4,4)}\sumv}
+{\gridxy0044\draw[axis,dashed,thick] (1,3)--(4,4)--(3,1);\both\sumv}
+% Subtraction
+\framepair{\gridxy0044\both
+\arrowv{vio}{(1,3)}{sloped,above=3pt}{\vec a-\vec b}{(3,1)}}
+{\begin{scope}[shift={(0,2)}]\gridxy{0}{-2}{4}{2}\base
+\arrowv{sun}{(3,1)}{right=4pt}{-\vec b}{(2,-2)}
+\arrowv{vio}{(0,0)}{sloped,below=3pt}{\vec a-\vec b}{(2,-2)}
+\node[right] at (2,-2){$D$};\end{scope}}
+% Scalar multiplication
+\framepair{\begin{scope}[shift={(0,1)}]\gridxy{0}{-1}{4}{3}
+\draw[v,vio] (0,0)--(4,2) node[right]{$2\vec a$};
+\draw[v,sea] (0,0)--(2,1) node[above=4pt]{$\vec a$};
+\end{scope}}
+{\begin{scope}[shift={(2.85,1.78)},scale=.88]\def\originpos{above left}\gridxy{-4}{-2}{2}{3}
+\draw[v,sea] (0,0)--(2,1) node[above]{$\vec a$};
+\arrowv{vio}{(0,0)}{sloped,below=4pt}{-2\vec a}{(-4,-2)}
+\end{scope}}
+\end{document}
